@@ -1,0 +1,21 @@
+{
+  "apb/__init__.py": "4da1d40b65b43ba59e3e09cf4fb87ec04653c7881cd327f9ad3943c3b08e0386",
+  "apb/__main__.py": "e54db5fb5a2f22444e0cbfdbe1a94d5aec13f623d9e3380342898e137fd0c7f2",
+  "apb/build.py": "92bfc97a59d4df5c3444a058a4f50688dbaa1e7c51480033a0b0dcca13046cc0",
+  "apb/config.json": "ffac7d15364d359a3fcaa1fe2ef64be02a1c3e463735166244c7dcf3cbc85151",
+  "apb/controls.py": "2e09550031358c9093f974cd3e6bd773c90a5eb2089ab28a709145694837d721",
+  "apb/dataset.py": "cd5d04d9163858795e87cbbd9cce1547218392e3a53d91b21ddadccedd397a27",
+  "apb/design.py": "25b9c5c2e691120d6e75abd77b6a7eb64b433d7328e7f8444138b56918f5264a",
+  "apb/evaluation.py": "17fea61def9ce332fc5ef06d91ab7d61ef188de656725da1834eead9b3729ff1",
+  "apb/export.py": "6942c0428e122fb2f98c759e6e06a1b56ddc77d7572fc876bb947ebf3b2ed4b7",
+  "apb/numerics.py": "fae2f7d4ea99dc8e45a9c05279b2a8c65bc5bbf7bed027709f2f6f161cf50c4e",
+  "apb/observation.py": "4eae426701ac5c6603d6fc42968c3de2b33783748205182e1b5e63fb0972df24",
+  "apb/registry.py": "4bae5f1c736f7777544cab5dea9b82cd7b27459db91043f2439c4b13faccd8ad",
+  "apb/scoring.py": "90e1f969d0436dc23308fbcae9e1c91635c8155e88f8f24636515a3e35a114e4",
+  "apb/sequential.py": "26daf331e307c09a1bfde81f6cf7b1956771973ceda8c9fa1de6adf87e8f0425",
+  "apb/shift_fields.py": "3abba3148172c234ce1215dbb75c60d27711f754053b5829662f3d993372e5ea",
+  "apb/validation.py": "363cefc3cf3901fd2de55bd16e21e7a7c6e18e838fca722089b46ee42a01e6a5",
+  "data/plans.csv": "8314ca9099f137214ed747cc470268bb8e0362aa3ccaadebecbf681e7c2d17ea",
+  "data/tasks.json": "f92c4234908ecc16053e1a661a419a83acab6a489b90b27387d879f3f64d706c",
+  "data/splits.json": "0adf374dcde0a1bfea7ca2c356f8e6a8ebb23daf97ac81e0d8aa4f339e035571"
+}

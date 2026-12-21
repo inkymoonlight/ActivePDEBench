@@ -1,0 +1,49 @@
+{
+  "version": "expansion-1.0.0",
+  "core_reference": "ActivePDEBench v2.2.0",
+  "seed": 63094127,
+  "profiles": ["P1", "P2", "P3"],
+  "mechanisms": {
+    "E01": {
+      "parameters": [
+        {"D": 0.075, "b": 0.040, "U": 0.28},
+        {"D": 0.090, "b": 0.055, "U": 0.32},
+        {"D": 0.115, "b": 0.065, "U": 0.25}
+      ],
+      "rivals": ["heat"],
+      "peak": [1.10, 1.18, 1.12],
+      "ood_peaks": [1.40, 1.46, 1.52, 1.58, 1.64],
+      "weak": [0.000075, 0.00012]
+    },
+    "E02": {
+      "parameters": [
+        {"D": 0.090, "r": 0.30, "k": 1.10},
+        {"D": 0.070, "r": 0.21, "k": 0.95},
+        {"D": 0.115, "r": 0.43, "k": 1.22}
+      ],
+      "rivals": ["fisher", "linear"],
+      "peak": [2.30, 2.50, 2.45],
+      "ood_peaks": [4.30, 4.45, 4.60, 4.75, 4.90],
+      "weak": [0.000006, 0.000010]
+    },
+    "E03": {
+      "parameters": [
+        {"D": 0.090, "r": 0.30},
+        {"D": 0.070, "r": 0.21},
+        {"D": 0.115, "r": 0.43}
+      ],
+      "rivals": ["linear"],
+      "peak": [2.30, 2.50, 2.45],
+      "ood_peaks": [3.20, 3.35, 3.50, 3.65, 3.80],
+      "weak": [0.009, 0.014]
+    }
+  },
+  "window_frames": [50, 56, 62, 68, 74, 80, 86, 92],
+  "window_width": 16,
+  "window_offsets": 32,
+  "budgets": [0, 1, 2, 3, 5, 10],
+  "noise_percent": [0, 1, 5],
+  "evidence": {"joint_sigma": 2.0, "relative_rms": 0.000001},
+  "core_noise_percent": [0, 1],
+  "reference_trajectory_count": 552
+}

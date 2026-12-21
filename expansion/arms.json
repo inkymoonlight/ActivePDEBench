@@ -1,0 +1,122 @@
+{
+  "version": "operator-policy-1.1",
+  "compound_rule": "audit_normalized_generators",
+  "null_rate_denominator": "planned",
+  "arms": {
+    "Fixed-Restricted": {
+      "initial_terms": [
+        "1",
+        "u",
+        "u^2",
+        "u^3",
+        "u_x",
+        "u_xx",
+        "u*u_x"
+      ],
+      "may_expand": false
+    },
+    "Fixed-Complete": {
+      "initial_terms": [
+        "1",
+        "u",
+        "u^2",
+        "u^3",
+        "u_x",
+        "u_xx",
+        "u*u_x",
+        "u*u_xx",
+        "u_x^2",
+        "u/(1+k*u)",
+        "sin(u)",
+        "u_xxx",
+        "u_xxxx",
+        "cos(u)",
+        "exp(u)",
+        "exp(-u)",
+        "u^4"
+      ],
+      "may_expand": false
+    },
+    "Ours w/o Evolution": {
+      "initial_terms": [
+        "1",
+        "u",
+        "u^2",
+        "u^3",
+        "u_x",
+        "u_xx",
+        "u*u_x"
+      ],
+      "may_expand": false
+    },
+    "Ours-Full": {
+      "initial_terms": [
+        "1",
+        "u",
+        "u^2",
+        "u^3",
+        "u_x",
+        "u_xx",
+        "u*u_x"
+      ],
+      "may_expand": true
+    }
+  },
+  "allowed_additions": [
+    "u*u_xx",
+    "u_x^2",
+    "u/(1+k*u)",
+    "sin(u)",
+    "u_xxx",
+    "u_xxxx",
+    "cos(u)",
+    "exp(u)",
+    "exp(-u)",
+    "u^4"
+  ],
+  "diagnostics": {
+    "restricted_order": {
+      "positive": "hyperdiffusion",
+      "negative": "heat"
+    },
+    "E01": {
+      "positive": "E01",
+      "negative": "heat"
+    },
+    "E02": {
+      "positive": "E02",
+      "negative": "fisher",
+      "extra_negative": "linear"
+    },
+    "E03": {
+      "positive": "E03",
+      "negative": "linear"
+    }
+  },
+  "order_budget": [
+    0
+  ],
+  "ordinary_budget": [
+    0
+  ],
+  "challenge_budgets": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    10
+  ],
+  "primary_noise_percent": [
+    0,
+    1
+  ],
+  "extension_noise_percent": [
+    5
+  ],
+  "audit_events": [
+    "propose",
+    "activate",
+    "use"
+  ]
+}

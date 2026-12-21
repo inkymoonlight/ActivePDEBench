@@ -1,0 +1,48 @@
+{
+  "version": "2.2.0",
+  "profiles": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "I1", "I2", "I3"],
+  "evidence": {"joint_sigma": 2.0, "relative_rms": 0.000001},
+  "feedback_noise_percent": [0, 1],
+  "seed": 20528791,
+  "families": {
+    "F1": ["heat", "hyperdiffusion"],
+    "F2": ["advection", "advdiff", "burgers"],
+    "F3": ["linear_rd", "fisher"],
+    "F4": ["kdv", "ks"]
+  },
+  "groups": {
+    "decay": {
+      "equations": ["heat", "hyperdiffusion"],
+      "D": [0.1, 0.05, 0.14, 0.08, 0.19, 0.036, 0.045, 0.088, 0.119, 0.105],
+      "k": [1, 2, 2, 1, 1, 2, 2, 1, 2, 2]
+    },
+    "wave": {
+      "equations": ["advection", "kdv"],
+      "a": [0.054, 0.045, 0.067, 0.059, 0.081, 0.040, 0.073, 0.052, 0.056, 0.062],
+      "q": [0.55, 0.56, 0.51, 0.54, 0.58, 0.54, 0.55, 0.55, 0.54, 0.525],
+      "scale": 0.1
+    },
+    "transport": {
+      "equations": ["advdiff", "burgers"],
+      "D": [0.1, 0.07, 0.13, 0.085, 0.055, 0.063, 0.15, 0.082, 0.093, 0.115],
+      "U": [1, 0.75, 1.1, 0.9, 1.25, 0.6, 1.20, 0.82, 0.94, 1.065]
+    },
+    "growth": {
+      "equations": ["linear_rd", "fisher"],
+      "D": [0.1, 0.075, 0.14, 0.09, 0.05, 0.065, 0.155, 0.08, 0.105, 0.128],
+      "r": [0.4, 0.25, 0.5, 0.32, 0.65, 0.18, 0.60, 0.29, 0.36, 0.46]
+    },
+    "chaos": {
+      "equations": ["ks"],
+      "b": [1, 0.9, 1.15, 1.05, 0.75, 0.82, 1.25, 0.95, 1.02, 1.105]
+    }
+  },
+  "budgets": [0, 1, 2, 3, 5, 10],
+  "density_strides": [1, 2, 4],
+  "window_frames": [50, 56, 62, 68, 74, 80, 86, 92],
+  "window_width": 16,
+  "plans": {
+    "core": {"noise_percent": [0, 1], "replicates": [0], "stride": 1},
+    "extended": {"noise_percent": [0, 1, 5, 10], "replicates": [0, 1, 2, 3, 4], "stride": 1}
+  }
+}

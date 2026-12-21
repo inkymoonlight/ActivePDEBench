@@ -1,0 +1,41 @@
+# Generated data, trusted scoring artifacts and local outputs
+/data/
+/inputs/
+/expansion_data/
+/order_protocol/
+/audit*/
+/reports/
+/results/
+/runs/
+/output/
+/dist/
+*.npy
+*.npz
+!/sample_data/heat.npz
+*.zip
+*.log
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.venv*/
+venv/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Local settings and credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

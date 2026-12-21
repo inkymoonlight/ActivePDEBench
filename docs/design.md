@@ -84,7 +84,9 @@ Keep the session, task keys, generator, reference coefficients, seeds and unopen
 | Two-query feedback | 5 scales × 4 truths × 43 | 860 |
 | **Core release 2.2.0** | | **6,350** |
 | [Operator expansion](expansion.md) | 21 law and profile combinations × 46 | 966 |
-| **Both generators** | | **7,316** |
+| [Additional 1D physics](physics.md) | 4 mechanisms × 3 profiles × 2 truths × 46 | 1,104 |
+| [2D physics](physics.md) | 4 laws × 3 profiles × 7 | 84 |
+| **All three generators** | | **8,504** |
 
 Each set of 50 contains four ordinary starts, four challenge starts, 32 probes and ten holdouts. One ordinary start and one challenge start per core instance define the main panel. The other starts provide additional observations from those same physical instances. A shifted set contains one reserved rediscovery start and ten additional prediction holdouts. Only I1–I3 shifted starts enter the main rediscovery comparison. The other 63 are sealed reserves.
 
@@ -97,3 +99,5 @@ An independent trajectory changes the physical initial state. A measurement repe
 - The nonlinear solver uses exponential time differencing. See [Kassam and Trefethen, *Fourth-Order Time-Stepping for Stiff PDEs*](https://doi.org/10.1137/S1064827502410633).
 
 The [core generator](../apb/design.py) uses the [v2.2 configuration](../apb/config.json). The [expansion generator](../expansion/design_ext.py) uses a [separate configuration](../expansion/config.json). The fourth-order comparison selects existing core trajectories and adds no arrays.
+
+The [physics generator](../physics/design.py) adds eight [configurations](catalog.md). Its transfer plans reuse existing rows. The core folds, known-candidate feedback task and operator permissions are unchanged.

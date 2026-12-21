@@ -369,9 +369,12 @@ def expansion():
 
 
 if __name__ == "__main__":
+    from scripts.render_physics import render as render_physics
+
     gallery()
     ambiguity()
     placement()
     feedback()
     shift()
     expansion()
+    render_physics()

@@ -4,7 +4,7 @@
 
 ## Environment
 
-Use Python 3.12 with [NumPy 2.3.5](../requirements.txt). A CPU is sufficient. The core build creates approximately 1.31 GB of reference arrays plus host indices, and the observation export adds about 64 MB. Allow 1.5 GB of free space for the core alone or 2 GB for both banks and their exports. The [optional expansion](../requirements-expansion.txt) adds SymPy 1.14.0 and mpmath 1.3.0 for symbolic scoring.
+Use Python 3.12 with [NumPy 2.3.5](../requirements.txt). A CPU is sufficient. The core build creates approximately 1.31 GB of reference arrays plus host indices, and the observation export adds about 64 MB. Allow 1.5 GB of free space for the core alone or 3 GB for all three banks and their exports. The [operator expansion](../requirements-expansion.txt) adds SymPy 1.14.0 and mpmath 1.3.0 for symbolic scoring.
 
 Run commands from the repository root. A virtual environment keeps the dependencies local to the project.
 
@@ -98,6 +98,27 @@ assert packet["pool"].shape == (32, 256)
 assert session.query(0)["u"].shape == (8, 16)
 ```
 
+## Build the physics panels
+
+The [physics panels](physics.md) require NumPy alone. The list command also works before generation.
+
+```bash
+python -m physics list
+python -m physics build
+python -m physics verify
+python -m physics bridge
+python -m unittest discover -s physics/tests -v
+```
+
+The optional `bridge` command expects the core in `data/` and writes `physics_bridge/cross_dimension.csv`. It reads the core's Burgers source and preserves its observation seeds. Supply `--core PATH` for an alternate core and `--out PATH` for a fresh index. The build accepts a destination argument. Both verify and bridge accept `--bundle PATH`. Use `--report PATH` to repeat verification with a new report directory.
+
+| Path | Host contents |
+|---|---|
+| `physics_data/data/` | 36 reference arrays, 1,188 trajectories, 252 plans, 40 transfer references |
+| `physics_data/inputs/` | 60 noise-free initial packets and 24 pools plus sensor geometry |
+| `audit_physics/` | Summary, numerical refinement by system and single-query evidence checks |
+| `physics_bridge/` | Optional 18-row transfer index and hashes of the two banks |
+
 ## Use a single plan
 
 The following host-side snippet reads one predetermined core task. It also works after building only the data tree.
@@ -133,7 +154,7 @@ The [configuration](../apb/config.json) fixes the physical parameters, so `param
 
 ## Regenerate the figures
 
-The optional [plotting dependencies](../requirements-figures.txt) are only needed to regenerate the images. The renderer writes six PNG files under `figures/` and uses development examples or independent illustration seeds. It can run before either bank is built.
+The optional [plotting dependencies](../requirements-figures.txt) are only needed to regenerate the images. The renderer writes seven PNG files under `figures/` and uses development examples or independent illustration seeds. It can run before any bank is built.
 
 ```bash
 python -m pip install -r requirements-figures.txt
@@ -148,3 +169,4 @@ python -m scripts.render_figures
 | [Feedback](../figures/feedback.png) | Spatial RMS of the first sequential configuration |
 | [Initial-condition shift](../figures/initial_conditions.png) | Independent four-mode illustration, seed 19352 |
 | [Operator expansion](../figures/expansion.png) | P1, first weak start and one translated probe per mechanism, with paired controls |
+| [2D physics](../figures/physics.png) | P1, common first ordinary field, four final fields and signed changes |

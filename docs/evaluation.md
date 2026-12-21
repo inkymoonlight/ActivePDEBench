@@ -6,6 +6,8 @@ Two questions determine the primary scores. Did the submitted equation recover t
 
 For E01–E03 use the [expansion scorer and operator audit](expansion.md#scoring-and-operator-permissions). It supports variable denominators and trigonometric functions. Keep its control statistics separate from the core family scores.
 
+For configurations 13–20 use the [physics host](physics.md). Its sessions lock a submission at each checkpoint and require sealing before scoring. It separates the new control groups, dimensions and prediction bands.
+
 ## What counts as a measurement
 
 At full density the initial trajectory has 101 frames on 256 spatial points. The prescribed initial field is known, leaving **25,600 measured values**. Record the budget cap, actual purchases and measured values separately.

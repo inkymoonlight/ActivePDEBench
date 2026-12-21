@@ -1,6 +1,6 @@
 # Core equations and initial conditions
 
-[Overview](../README.md) · [Three expansion mechanisms](expansion.md) · [Parameter splits](generalization.md)
+[Overview](../README.md) · [All 20 configurations](catalog.md) · [Three expansion mechanisms](expansion.md) · [Parameter splits](generalization.md)
 
 Two diffusion laws can produce the same movie. Prepare a single spatial frequency $k$ and both heat diffusion with coefficient $D$ and fourth-order diffusion with coefficient $D/k^2$ give
 

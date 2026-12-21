@@ -1,0 +1,22 @@
+[
+  {"id": 1, "key": "heat", "name": "Heat", "dimension": 1, "module": "apb", "active": true},
+  {"id": 2, "key": "hyperdiffusion", "name": "Fourth-order diffusion", "dimension": 1, "module": "apb", "active": true},
+  {"id": 3, "key": "advection", "name": "Advection", "dimension": 1, "module": "apb", "active": true},
+  {"id": 4, "key": "advdiff", "name": "Advection–diffusion", "dimension": 1, "module": "apb", "active": true},
+  {"id": 5, "key": "burgers", "name": "Viscous Burgers", "dimension": 1, "module": "apb", "active": true},
+  {"id": 6, "key": "linear_rd", "name": "Linear reaction–diffusion", "dimension": 1, "module": "apb", "active": true},
+  {"id": 7, "key": "fisher", "name": "Fisher–KPP", "dimension": 1, "module": "apb", "active": true},
+  {"id": 8, "key": "kdv", "name": "Korteweg–de Vries", "dimension": 1, "module": "apb", "active": true},
+  {"id": 9, "key": "ks", "name": "Kuramoto–Sivashinsky", "dimension": 1, "module": "apb", "active": true},
+  {"id": 10, "key": "E01", "name": "Nonlinear diffusion", "dimension": 1, "module": "expansion", "active": true},
+  {"id": 11, "key": "E02", "name": "Rational reaction–diffusion", "dimension": 1, "module": "expansion", "active": true},
+  {"id": 12, "key": "E03", "name": "Sinusoidal reaction–diffusion", "dimension": 1, "module": "expansion", "active": true},
+  {"id": 13, "key": "ac", "name": "Allen–Cahn", "dimension": 1, "module": "physics", "active": true},
+  {"id": 14, "key": "adr", "name": "Advection–diffusion–reaction", "dimension": 1, "module": "physics", "active": true},
+  {"id": 15, "key": "ch", "name": "Cahn–Hilliard", "dimension": 1, "module": "physics", "active": true},
+  {"id": 16, "key": "vd", "name": "Spatially varying diffusion", "dimension": 1, "module": "physics", "active": true},
+  {"id": 17, "key": "burgers2d", "name": "Scalar Burgers", "dimension": 2, "module": "physics", "active": false, "counterpart_1d": 5},
+  {"id": 18, "key": "ac2d", "name": "Allen–Cahn", "dimension": 2, "module": "physics", "active": false, "counterpart_1d": 13},
+  {"id": 19, "key": "adr2d", "name": "Advection–diffusion–reaction", "dimension": 2, "module": "physics", "active": false, "counterpart_1d": 14},
+  {"id": 20, "key": "ns2d", "name": "Navier–Stokes vorticity", "dimension": 2, "module": "physics", "active": false}
+]

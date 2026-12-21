@@ -2,6 +2,8 @@
 /data/
 /inputs/
 /expansion_data/
+/physics_data/
+/physics_bridge/
 /order_protocol/
 /audit*/
 /reports/

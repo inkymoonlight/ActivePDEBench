@@ -1,10 +1,17 @@
 # ActivePDEBench
 
-[English](README.md) · [快速体验](#快速体验) · [核心方程](docs/equations.md) · [算子扩展](#什么时候需要扩展算子) · [评价指标](docs/evaluation.md) · [复现指南](docs/reproduction.md)
+[English](README.md) · [快速体验](#快速体验) · [20 个方程配置](docs/catalog.md) · [新增物理题说明](docs/physics_CN.md) · [评价指标](docs/evaluation.md) · [复现指南](docs/reproduction.md)
 
 **当两种不同的偏微分方程都能解释眼前的现象，下一次实验应该怎么做，才能把它们区分开？**
 
-ActivePDEBench 是面向一维单变量偏微分方程（PDE）主动发现的合成评测基准。**9 种核心方程**用来考察系统能否判断证据是否充分、主动选择有价值的新观测，以及将过去的经验迁移到陌生问题。**3 种扩展机制**进一步检验系统能否判断什么时候需要引入新的数学表达。
+ActivePDEBench 是面向偏微分方程（PDE）主动发现的合成评测基准，覆盖 **16 个一维配置和 4 个二维配置，共 20 个方程与维度组合**。同一方程的一维版与二维版分别列出，改变参数、噪声或采样预算不增加配置数。
+
+| 模块 | 配置数 | 主要考察内容 |
+|---|---:|---|
+| [核心基准](docs/equations.md) | 9 | 判断证据是否充分、主动选择实验、迁移发现经验 |
+| [算子扩展](docs/expansion.md) | 3 | 识别新的乘积项、分式和正弦函数 |
+| [一维物理扩展](docs/physics_CN.md) | 4 | 发现相变、对流与反应的组合、守恒通量和空间变系数 |
+| [二维物理扩展](docs/physics_CN.md) | 4 | 从平面观测恢复方程，用锁定的方程预测新初场 |
 
 ![九种方程的时空演化热力图，横轴为空间，时间由下向上增加](figures/equations.png)
 
@@ -20,7 +27,7 @@ ActivePDEBench 是面向一维单变量偏微分方程（PDE）主动发现的�
 
 四个方程族分别是扩散、输运与对流、反应扩散、高阶非线性演化。九种方程既有简单的热扩散，也有复杂的波动与时空演化。配对任务让两种规律在相同初始条件下产生相同或极为相近的观测，便于检验系统能否识别歧义。[方程与参数表](docs/equations.md)
 
-两套生成器共提供 **7,316 条轨迹**。[主库](docs/design.md#trajectory-accounting)包含 6,350 条，涵盖核心题、额外参数、初始条件外推和两步反馈专项。[扩展库](docs/expansion.md)新增 966 条。总数包括备选实验和隐藏测试，方法在每道题开始时只能看到一条轨迹。
+三套生成器合计提供 [**8,504 条轨迹**](docs/design.md#trajectory-accounting)，其中主库 6,350 条、算子扩展 966 条、一维物理扩展 1,104 条、二维扩展 84 条。总数包含对照、备选实验和隐藏测试。两步反馈专项的 4 个已知候选单独评价，不计入 20 个发现配置。
 
 ## 快速体验
 
@@ -28,6 +35,7 @@ ActivePDEBench 是面向一维单变量偏微分方程（PDE）主动发现的�
 
 ```bash
 python -m pip install -r requirements.txt
+python -m physics list
 python -m examples.fixed_observation
 python -m examples.active_sampling
 python -m examples.transfer
@@ -78,6 +86,16 @@ python -m examples.operator_expansion
 
 扩展库有 414 条目标轨迹、414 条主要对照轨迹和 138 条附加对照轨迹。P1 用于开发，P2、P3 留作测试。四组对比用于检验系统何时提出、启用和使用新算子。扩展结果单独报告，不并入核心四族的平均分。[方程、对照与评价规则](docs/expansion.md)
 
+## 同一张初始图，四种演化规律
+
+新增的一维题包括 Allen–Cahn、对流扩散反应（ADR）、Cahn–Hilliard 和空间变系数扩散。每一组都有真实规律更简单的配对题。二维题让四种方程从同一张图出发，方法需要根据接下来的演化识别规律。
+
+![二维 Burgers、Allen–Cahn、ADR 与 Navier–Stokes 涡量的同初场演化对比](figures/physics.png)
+
+*左侧是共用初场，右侧上排是四种方程在最后一帧的结果，下排是相对初场的变化。蓝色表示减少，橙色表示增加。图中采用 P1 开发配置，网格为 64 × 64。最右列显示涡量。*
+
+另设 Burgers、Allen–Cahn 和 ADR 的一维到二维迁移对照，比较从零开始和使用一维经验后在相同二维题上的表现。二维题使用固定观测，单独报告结果。[新增题目、物理假设和迁移规则](docs/physics_CN.md)
+
 ## 怎样判断方程发现是否可靠
 
 - **有据恢复率**衡量提交式的有效项和符号是否正确，以及已有观测能否排除题库登记的竞争方程。证据不足时猜对只记原始命中。
@@ -88,7 +106,7 @@ python -m examples.operator_expansion
 
 ## 生成并核查完整数据
 
-两套数据和发放副本建议合计预留 2 GB 空间。安装快速体验所需依赖后，先生成主库。数据与报告请使用新目录。
+完整生成三套数据和发放副本建议合计预留 3 GB 空间。安装快速体验所需依赖后，先生成主库。数据与报告请使用新目录。
 
 ```bash
 python -m apb build data
@@ -107,8 +125,19 @@ python -m expansion order
 python -m unittest discover -s expansion/tests -v
 ```
 
+一维和二维物理扩展只需 NumPy。下面的 `bridge` 命令复用主库的一维 Burgers 数据，单独生成物理扩展时可跳过这条命令。
+
+```bash
+python -m physics build
+python -m physics verify
+python -m physics bridge
+python -m unittest discover -s physics/tests -v
+```
+
 核验程序和测试会检查数据划分、数值精度、噪声、观测权限、算子使用记录和计分规则。生成完整数据之前，依赖相应数据的测试会自动跳过。
 
 **使用范围。** 本仓库提供题库及评测接口。正式评测时由独立宿主管理标签、稳定编号、生成器和评分程序，逐题向被测方法传递许可数组和临时别名。运行算法、隔离其文件权限和记录模型成本由实验执行端负责。
 
 [主库 2.2.0](apb/config.json) · [扩展库 1.0.0](expansion/config.json) · [算子协议 1.1](expansion/arms.json) · [任务设计](docs/design.md) · [数据复现与绘图](docs/reproduction.md) · [主库测试](tests) · [扩展库测试](expansion/tests)
+
+[物理扩展 1.0.0](physics/config.json) · [可读取的配置清单](physics/catalog.json) · [物理扩展测试](physics/tests)

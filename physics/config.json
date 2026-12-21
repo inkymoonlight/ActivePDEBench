@@ -1,0 +1,14 @@
+{
+  "version": "physics-1.0.0",
+  "seed": 52963075,
+  "profiles": ["P1", "P2", "P3"],
+  "development": ["P1"],
+  "heldout": ["P2", "P3"],
+  "primary_noise_percent": [0, 1],
+  "stress_noise_percent": [5],
+  "budgets": [0, 1, 2, 3, 5, 10],
+  "window_width": 16,
+  "window_frames": [50, 56, 62, 68, 74, 80, 86, 92],
+  "evidence": {"joint_sigma": 2.0, "relative_rms": 0.000001},
+  "refinement_tolerance": 0.00001
+}

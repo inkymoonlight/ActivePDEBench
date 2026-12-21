@@ -8,6 +8,8 @@
 
 The following splits apply to the core. The [operator expansion](expansion.md) has its own profiles. Only its P1 is for development. Its P2 and P3 are held out.
 
+The [additional physics profiles](physics.md#transfer) also reserve P1 for development. Their frequency-shift holdouts and cross-dimensional transfer index are separate from the core folds.
+
 Each of the nine equations has ten [parameter profiles](../apb/config.json). The benchmark assigns roles using the actual coefficients of the equations in benchmark coordinates.
 
 | Profiles | Instances | Role |
